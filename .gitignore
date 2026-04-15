@@ -1,0 +1,23 @@
+# Build artifacts
+build/
+#.o is the object file, the first step of compiling the program
+*.o   
+#.out is the mac/linix verxion of execution files
+*.out
+#.exe is the excutable files
+*.exe
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# IDE files
+.vscode/
+.idea/
+cmake-build-*/
+
+# OS files
+.DS_Store
+Thumbs.db
