@@ -9,8 +9,6 @@ using namespace sf;
 
 class Collision{
 
-
 };
-
 
 #endif

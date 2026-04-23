@@ -9,9 +9,7 @@
 using namespace sf;
 
 class World{
-
-
-
+    
 };
 
 
