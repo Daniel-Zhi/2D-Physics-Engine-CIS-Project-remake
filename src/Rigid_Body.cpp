@@ -1,10 +1,49 @@
 #include "Rigid_Body.h"
-Vec2 Rigid_Body::changeloc(Vec2 v){}  //updating location every frame
-Vec2 Rigid_Body::changevel(Vec2 a){}  //updating velocity every frame
-Vec2 Rigid_Body::solveacc(Vec2 f){}  //solve acceleration every frame
-Vec2 Rigid_Body::addnforce(Vec2 f){}  //calculating net force
+#include "Vec2.h"
 
-Vec2 Rigid_Body::ForceatPoint(Vec2 f, Vec2 point){} //calculating forces that causes rotation
-Vec2 Rigid_Body::changeangloc(Vec2 v){}  //updating angular location every frame
-Vec2 Rigid_Body::changeangvel(Vec2 a){}  //updating angular velocity every frame
-Vec2 Rigid_Body::changeangacc(Vec2 f){}  //updating angular acceleration every frame
+Rigid_Body::Rigid_Body(): location(Vec2()), velocity(Vec2()), netforce(Vec2()), double mass (0)
+angularDisplacement(0), angularVelocity(0), nettorque(0), inertia(0){}
+
+Rigid_Body::Rigid_Body(Vec2& initLoc, double& initMass) : Rigid_Body(){
+    location = initloc;
+    mass = initMass;
+}
+
+
+
+void Rigid_Body::changeloc(){
+    location = location.add(velocity.Smult(dt));
+}  //updating location every frame
+void Rigid_Body::changevel(){
+    velocity = velocity.add(accleration.Smult(dt));
+}  //updating velocity every frame
+void Rigid_Body::solveacc(Vec2 f){
+    accleration = f.Smult(1 / mass);
+}  //solve acceleration every frame
+void Rigid_Body::addnforce(Vec2 f){
+    netforce = netforce.add(f);
+}  //calculating net force
+
+void Rigid_Body::ForceatPoint(Vec2 f, Vec2 point){
+    addnforce(f);
+    Vec2 leverarm = point.subtract(location);
+
+    double torque = leverarm.cross(f);
+    nettorque += torque;
+} //calculating forces that causes rotation
+void Rigid_Body::changeangdis() {
+    angularDisplacement += dt * angularVelocity; 
+}  //updating angular location every frame
+void Rigid_Body::changeangvel() {
+    angularVelocity += dt * angularAccleration;
+}  //updating angular velocity every frame
+void Rigid_Body::changeangacc() {
+    angularAccleration += nettorque / inertia;
+}  //updating angular acceleration every frame
+
+void Rigid_Body::applyImpluse(){
+    return;
+}
+void Rigid_Body::applyOppImpluse(){
+    return;
+}

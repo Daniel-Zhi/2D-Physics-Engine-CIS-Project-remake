@@ -5,6 +5,7 @@
 #define MYSHAPE_H
 
 #include <SFML/Graphics.hpp>
+#include "Rigid_Body.h"
 
 using namespace sf;
 
@@ -15,8 +16,11 @@ class MyShape{
 
     public:
     MyShape(); //Texture, Color eta
-    MyShape(Texture texture, Color color); //modify texture and color
+    MyShape(const Texture& texture, Color& color); //modify texture and color
     ~MyShape();
+
+    virtual double calInertia(double) const = 0;
+
     Texture getTexture();
     Color getColor();
 
@@ -26,13 +30,15 @@ class MyShape{
 
 class Rectangle : private MyShape{
     private:
-    int l;
-    int w;
+    RectangleShape rect;
+    double l;
+    double w;
 
     public:
     Rectangle();
-    Rectangle(int length, int width);
+    Rectangle(double, double);
     ~Rectangle();
+    double calInertia(double) override;
 
 };
 

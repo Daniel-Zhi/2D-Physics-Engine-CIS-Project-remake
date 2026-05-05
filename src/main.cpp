@@ -1,12 +1,11 @@
 #include <SFML/Graphics.hpp>
+#include "World.h"
+
 
 int main() {
     // This creates the window
-    sf::RenderWindow window(sf::VideoMode(800, 600), "SFML Works!");
+    sf::RenderWindow window(sf::VideoMode(800, 600), "2D-Physic-Engine");
     
-    sf::CircleShape shape(100.f);
-    shape.setFillColor(sf::Color::Green);
-
     // This "Game Loop" keeps the program running until you close it
     while (window.isOpen()) {
         sf::Event event;
@@ -16,7 +15,6 @@ int main() {
         }
 
         window.clear();
-        window.draw(shape);
         window.display();
     }
 

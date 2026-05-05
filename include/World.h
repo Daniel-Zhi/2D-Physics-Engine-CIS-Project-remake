@@ -5,11 +5,23 @@
 #define WORLD_H
 
 #include <SFML/Graphics.hpp>
+#include "Collision.h"
+#include <vector>
 
 using namespace sf;
+using namespace std;
 
 class World{
-    
+    private:
+    vector<Rigid_Body*> bodies;   //the fixed bodies(barriers)
+    Vec2 gravity;
+
+    public:
+    World();
+    void addBody(Rigid_Body* b, MyShape s);
+
+    void step(); //does the calculation in respect to time
+    void draw(); //draw the result for each frame to the interface
 };
 
 

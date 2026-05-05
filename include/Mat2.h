@@ -18,7 +18,7 @@ class Mat2{
     Mat2();
     Mat2(double a,double b,double c, double d);
     Mat2(double angle); //create matrix with angle
-    Mat2 transpose(); 
+    void transpose();  //transpose the matrix
     Vec2 multiplyVec(Vec2 v); 
 
 };

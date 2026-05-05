@@ -5,10 +5,20 @@
 #include "MyShape.h"
 #include "Rigid_Body.h"
 
-struct Entity{
-    MyShape s;
-    Rigid_Body RB;
-    Entity(): s(), RB(){}
+class Entity{
+    public:
+    MyShape* s; //learnt from gemini: if you want to use derived classes, the best way is to use pointers so that it won't have problem even if you use its derived classes
+    Rigid_Body* RB; //also, if you use pointers, you won't need to worry you must use the initial member list for initializing the class
+    //vector to store vertexs
+    std::vector<Vec2> myVertex;
+
+    Entity(Vec2 loc, double mass, double length, double width); //constructor for rectangle
+    ~Entity;
+
+    void changeVertex(); //vertex changes when rotating
+
+    void update(); //the function that modifies every information in every frame
+
 };
 
 #endif
