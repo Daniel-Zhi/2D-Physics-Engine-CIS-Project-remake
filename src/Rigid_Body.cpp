@@ -1,11 +1,11 @@
 #include "Rigid_Body.h"
 #include "Vec2.h"
 
-Rigid_Body::Rigid_Body(): location(Vec2()), velocity(Vec2()), netforce(Vec2()), double mass (0)
-angularDisplacement(0), angularVelocity(0), nettorque(0), inertia(0){}
+Rigid_Body::Rigid_Body(): location(Vec2()), velocity(Vec2()), netforce(Vec2()),accleration(Vec2()),mass (0),
+angularDisplacement(0), angularVelocity(0), nettorque(0), inertia(0),dt(0.0166),angularAccleration(0){}
 
-Rigid_Body::Rigid_Body(Vec2& initLoc, double& initMass) : Rigid_Body(){
-    location = initloc;
+Rigid_Body::Rigid_Body(Vec2& initLoc, double initMass) : Rigid_Body(){
+    location = initLoc;
     mass = initMass;
 }
 
@@ -17,8 +17,8 @@ void Rigid_Body::changeloc(){
 void Rigid_Body::changevel(){
     velocity = velocity.add(accleration.Smult(dt));
 }  //updating velocity every frame
-void Rigid_Body::solveacc(Vec2 f){
-    accleration = f.Smult(1 / mass);
+void Rigid_Body::solveacc(){
+    accleration = netforce.Smult(1 / mass);
 }  //solve acceleration every frame
 void Rigid_Body::addnforce(Vec2 f){
     netforce = netforce.add(f);
@@ -30,14 +30,14 @@ void Rigid_Body::ForceatPoint(Vec2 f, Vec2 point){
 
     double torque = leverarm.cross(f);
     nettorque += torque;
-} //calculating forces that causes rotation
+} //calculating forces that uscaes rotation
 void Rigid_Body::changeangdis() {
     angularDisplacement += dt * angularVelocity; 
 }  //updating angular location every frame
 void Rigid_Body::changeangvel() {
     angularVelocity += dt * angularAccleration;
 }  //updating angular velocity every frame
-void Rigid_Body::changeangacc() {
+void Rigid_Body::changeangacc(double inertia) {
     angularAccleration += nettorque / inertia;
 }  //updating angular acceleration every frame
 

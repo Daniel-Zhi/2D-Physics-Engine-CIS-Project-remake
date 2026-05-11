@@ -11,7 +11,8 @@ using namespace sf;
 struct CollisionManifold {
     Entity* A;
     Entity* B;
-    std::vector<Vec2> axis;
+    std::vector<Vec2> Aaxis;
+    std::vector<Vec2> Baxis;
     double penetration; // the overlap of two objects
     Vec2 normal;        // the normal force appiled on object
     Vec2 contact;  // the contact point for the normal force

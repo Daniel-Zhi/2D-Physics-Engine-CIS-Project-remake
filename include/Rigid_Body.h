@@ -25,17 +25,17 @@ class Rigid_Body{
     double inertia;
 
     Rigid_Body();
-    Rigid_Body(Vec2 initLoc, double initMass);  //initialize initial location and initial mass
+    Rigid_Body(Vec2&, double);  //initialize initial location and initial mass
 
-    void changeloc(Vec2 v);  //updating location every frame
-    void changevel(Vec2 a);  //updating velocity every frame
-    void solveacc(Vec2 f);  //updating acceleration every frame
+    void changeloc();  //updating location every frame
+    void changevel();  //updating velocity every frame
+    void solveacc();  //updating acceleration every frame
     void addnforce(Vec2 f);  //calculating net force
 
     void ForceatPoint(Vec2 f, Vec2 point); //calculating forces that causes rotation
-    void changeangloc();  //updating angular location every frame
+    void changeangdis();  //updating angular location every frame
     void changeangvel();  //updating angular velocity every frame
-    void changeangacc();  //updating angular acceleration every frame
+    void changeangacc(double);  //updating angular acceleration every frame
 
     void applyImpluse();
     void applyOppImpluse();
