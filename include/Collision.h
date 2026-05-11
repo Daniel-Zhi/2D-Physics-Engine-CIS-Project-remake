@@ -16,7 +16,7 @@ class Collision{
     Collision(){}
     double calculatePenetration();
     void calculateNormal(CollisionManifold CM);
-    Vec2 calculateContact(CollisionManifold CM);
+    Vec2 calculateContact(double, double);
 
     void checkCollision();
     Vec2 calculateImpulse(CollisionManifold* m);

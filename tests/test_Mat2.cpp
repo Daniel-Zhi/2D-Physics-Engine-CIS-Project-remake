@@ -58,6 +58,6 @@ bool test_multiplyVec(){
     Mat2 m1(0,-1,1,0);
     Vec2 v1(1,0);
     assert(m1.multiplyVec(v1).x == 0);
-    assert(m1.multiplyVec(v1) == 1);
+    assert(m1.multiplyVec(v1).y == 1);
     return true;
 }

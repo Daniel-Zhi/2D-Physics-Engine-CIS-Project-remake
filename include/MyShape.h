@@ -16,30 +16,32 @@ class MyShape{
 
     public:
     MyShape(); //Texture, Color eta
-    MyShape(const Texture& texture, Color& color); //modify texture and color
-    ~MyShape();
+    virtual ~MyShape();
 
     virtual double calInertia(double) const = 0;
 
+    virtual void updatePosition(Vec2) = 0;
+    virtual void updateRotation(double) = 0;
+
     Texture getTexture();
     Color getColor();
-
-
+    virtual const Shape& getShape() const = 0;
 
 };
 
-class Rectangle : private MyShape{
-    private:
+class Rectangle : public MyShape{
+    public:
     RectangleShape rect;
     double l;
     double w;
 
-    public:
     Rectangle();
     Rectangle(double, double);
     ~Rectangle();
-    double calInertia(double) override;
-
+    double calInertia(double) const override;
+    void updatePosition(Vec2);
+    void updateRotation(double);
+    const RectangleShape& getShape() const override;
 };
 
 

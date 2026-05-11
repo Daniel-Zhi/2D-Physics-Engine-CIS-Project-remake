@@ -5,12 +5,12 @@ cmake_minimum_required(VERSION 3.15)
 project(PhysicsEngine)
 
 add_library(recipe_lib STATIC
-    src/Collision.cpp
+    #src/Collision.cpp
     src/Mat2.cpp
     src/MyShape.cpp
     src/Rigid_Body.cpp
     src/Vec2.cpp
-    src/World.cpp
+    #src/World.cpp
     src/Entity.cpp
 )
 target_include_directories(recipe_lib PUBLIC include)
