@@ -2,11 +2,20 @@
 #include "Vec2.h"
 
 Rigid_Body::Rigid_Body(): location(Vec2()), velocity(Vec2()), netforce(Vec2()),accleration(Vec2()),mass (0),
-angularDisplacement(0), angularVelocity(0), nettorque(0), inertia(0),dt(0.0166),angularAccleration(0){}
+angularDisplacement(0), angularVelocity(0), nettorque(0), inertia(0), dt(0.0166), angularAccleration(0), isStatic(false){}
 
 Rigid_Body::Rigid_Body(Vec2& initLoc, double initMass) : Rigid_Body(){
     location = initLoc;
-    mass = initMass;
+    if(initMass == 0){
+        mass = 0;
+        invmass = 0;
+        beStatic();
+    }
+    else{   
+        mass = initMass;
+        invmass = 1 / mass;
+    }
+
 }
 
 
@@ -18,7 +27,7 @@ void Rigid_Body::changevel(){
     velocity = velocity.add(accleration.Smult(dt));
 }  //updating velocity every frame
 void Rigid_Body::solveacc(){
-    accleration = netforce.Smult(1 / mass);
+    accleration = netforce.Smult(invmass);
 }  //solve acceleration every frame
 void Rigid_Body::addnforce(Vec2 f){
     netforce = netforce.add(f);
@@ -37,13 +46,15 @@ void Rigid_Body::changeangdis() {
 void Rigid_Body::changeangvel() {
     angularVelocity += dt * angularAccleration;
 }  //updating angular velocity every frame
-void Rigid_Body::changeangacc(double inertia) {
-    angularAccleration += nettorque / inertia;
+void Rigid_Body::changeangacc() {
+    if (invinertia == 0){
+        return;
+    }
+    angularAccleration += nettorque * invinertia;
 }  //updating angular acceleration every frame
 
-void Rigid_Body::applyImpluse(){
-    return;
+void Rigid_Body::beStatic(){
+    isStatic = true;
 }
-void Rigid_Body::applyOppImpluse(){
-    return;
-}
+
+

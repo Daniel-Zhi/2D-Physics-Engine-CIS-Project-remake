@@ -9,10 +9,13 @@ class Entity{
     public:
     MyShape* S; //learnt from gemini: if you want to use derived classes, the best way is to use pointers so that it won't have problem even if you use its derived classes
     Rigid_Body* RB; //also, if you use pointers, you won't need to worry you must use the initial member list for initializing the class
-    //vector to store vertexs
-    std::vector<Vec2> myVertex;
+    double e;
 
-    Entity(Vec2 loc, double mass, double length, double width); //constructor for rectangle
+    std::vector<Vec2> myVertex;  //vector to store vertexs
+
+    void changee(double);
+
+    Entity(Vec2 loc, double e ,double mass, double length, double width); //constructor for rectangle
     ~Entity();
 
     void rotateVertex(); //vertex changes when rotating

@@ -19,6 +19,7 @@ class Vec2{
     Vec2 add(Vec2 v); //vector addition
     Vec2 subtract(const Vec2 v); //vector subtract
     Vec2 Smult(double scalar); //Scalar Multiplication
+    Vec2 Scross(double scalar);
 
 
 

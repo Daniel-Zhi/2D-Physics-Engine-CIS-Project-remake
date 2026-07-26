@@ -13,15 +13,17 @@ using namespace std;
 
 class World{
     private:
-    vector<Rigid_Body*> bodies;   //the fixed bodies(barriers)
+    vector<Entity*> bodies;   //the fixed bodies(barriers)
+    vector<Collision*> collisions;
     Vec2 gravity;
 
     public:
     World();
-    void addBody(Rigid_Body* b, MyShape s);
+    ~World();
+    void addBody(Entity*);
 
     void step(); //does the calculation in respect to time
-    void draw(); //draw the result for each frame to the interface
+    void draw(sf::RenderWindow&); //draw the result for each frame to the interface
 };
 
 

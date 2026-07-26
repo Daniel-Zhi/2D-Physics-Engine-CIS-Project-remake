@@ -37,3 +37,10 @@ Vec2 Vec2::Smult(double scalar){
     product.y = y * scalar;
     return product;
 } //Scalar Multiplication
+
+Vec2 Vec2::Scross(double scalar){
+    Vec2 product;
+    product.x = y * -scalar;
+    product.y = x * scalar;
+    return product;
+} //Scalar Multiplication

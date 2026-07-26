@@ -30,6 +30,6 @@ void Mat2::transpose(){
 Vec2 Mat2::multiplyVec(Vec2 v){
     Vec2 result;
     result.x = v.x * a + v.y * b;
-    result.x = v.x * c + v.y * d;
+    result.y = v.x * c + v.y * d;
     return result;
 } 

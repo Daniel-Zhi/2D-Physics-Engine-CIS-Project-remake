@@ -12,15 +12,18 @@ using namespace sf;
 class Collision{
     public:
     CollisionManifold* CM;
+    double e;
 
-    Collision(){}
-    double calculatePenetration();
-    void calculateNormal(CollisionManifold CM);
-    Vec2 calculateContact(double, double);
+    Collision(Entity*, Entity*);
+    ~Collision();
+    Vec2 calculateContact(int, char);
 
-    void checkCollision();
-    Vec2 calculateImpulse(CollisionManifold* m);
+    bool checkCollision();
+    void calculateImpulse();
 
+    void positionCorrection();
+
+    void update();
 };
 
 #endif

@@ -1,14 +1,26 @@
 #include "Entity.h"
 
-Entity::Entity(Vec2 loc, double mass, double length, double width){
+Entity::Entity(Vec2 loc, double e, double mass, double length, double width){
+    this->e = e;
     RB = new Rigid_Body(loc, mass);
     S = new Rectangle(length, width);
-    RB->inertia = S->calInertia(mass);
+    if(mass == 0){
+        RB->inertia = 0;
+        RB->invinertia = 0;
+    }
+    else{
+        RB->inertia = S->calInertia(mass);
+        RB->invinertia = 1 / RB->inertia;
+    }
     S->updatePosition(RB->location);
-    myVertex.push_back(Vec2(RB->location.x - length / 2, RB->location.y + width / 2));
-    myVertex.push_back(Vec2(RB->location.x + length / 2, RB->location.y + width / 2));
     myVertex.push_back(Vec2(RB->location.x - length / 2, RB->location.y - width / 2));
     myVertex.push_back(Vec2(RB->location.x + length / 2, RB->location.y - width / 2));
+    myVertex.push_back(Vec2(RB->location.x + length / 2, RB->location.y + width / 2));
+    myVertex.push_back(Vec2(RB->location.x - length / 2, RB->location.y + width / 2));
+}
+
+void Entity::changee(double newe){
+    e = newe;
 }
 
 Entity::~Entity(){
@@ -32,7 +44,7 @@ void Entity::update(){  //the point is contact point
     S->updatePosition(RB->location);
 
     //updating angular
-    RB->changeangacc(S->calInertia(RB->mass)); //change angular aceleration
+    RB->changeangacc(); //change angular aceleration
     RB->changeangvel(); //change angular velocity
     RB->changeangdis(); //get angular displacement
     S->updateRotation(RB->angularDisplacement);

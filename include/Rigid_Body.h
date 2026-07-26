@@ -17,12 +17,17 @@ class Rigid_Body{
     Vec2 accleration;
     Vec2 netforce;
     double mass;
+    double invmass;
+    double resolution;
 
     double angularDisplacement;
     double angularVelocity;
     double angularAccleration;
     double nettorque;
     double inertia;
+    double invinertia;
+
+    bool isStatic;
 
     Rigid_Body();
     Rigid_Body(Vec2&, double);  //initialize initial location and initial mass
@@ -35,7 +40,9 @@ class Rigid_Body{
     void ForceatPoint(Vec2 f, Vec2 point); //calculating forces that causes rotation
     void changeangdis();  //updating angular location every frame
     void changeangvel();  //updating angular velocity every frame
-    void changeangacc(double);  //updating angular acceleration every frame
+    void changeangacc();  //updating angular acceleration every frame
+
+    void beStatic();
 
     void applyImpluse();
     void applyOppImpluse();
