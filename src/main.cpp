@@ -16,6 +16,7 @@ int main() {
     Entity* E2= new Entity(loc2, 0.5, 10, 30, 20);
 
     W1.addBody(floor);
+
     W1.addBody(E1);
     W1.addBody(E2);
     // This "Game Loop" keeps the program running until you close it

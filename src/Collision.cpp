@@ -250,8 +250,14 @@ bool Collision::checkCollision(){
         CM->axis = 'B';
         CM->contact = calculateContact(smallestindexB , CM->axis);
     }
+
+    //Force normal to point from A to B
+    Vec2 direction = CM->B->RB->location.subtract(CM->A->RB->location);
+    if (CM->normal.dot(direction) < 0) {
+        CM->normal = CM->normal.Smult(-1);
+    }
+
     return true;
-    
 }
 
 void Collision::calculateImpulse(){
@@ -265,12 +271,8 @@ void Collision::calculateImpulse(){
 
     //Calculate relative Velocity
     Vec2 velrel;
-    if(CM->axis == 'A'){
-        velrel = velConB.subtract(velConA);
-    }
-    else{
-        velrel = velConA.subtract(velConB);
-    }
+    velrel = velConB.subtract(velConA);
+
 
     double velnormal = velrel.dot(CM->normal);
     if(velnormal >= 0){
@@ -281,55 +283,33 @@ void Collision::calculateImpulse(){
     double j = (velrel.dot(CM->normal) * (-(1+ e))) / (CM->A->RB->invmass + CM->B->RB->invmass + (distanceA.cross(CM->normal) * distanceA.cross(CM->normal) * CM->A->RB->invinertia) + (distanceB.cross(CM->normal) * distanceB.cross(CM->normal) * CM->B->RB->invinertia));
     
     //apply Impulse Scalar(j)
-    if(CM->axis == 'A'){
-        CM->A->RB->velocity = CM->A->RB->velocity.subtract(CM->normal.Smult(j * CM->A->RB->invmass));
-        CM->B->RB->velocity = CM->B->RB->velocity.add(CM->normal.Smult(j * CM->B->RB->invmass));
-        CM->A->RB->angularVelocity -= distanceA.cross(CM->normal) * j * CM->A->RB->invinertia;
-        CM->B->RB->angularVelocity += distanceB.cross(CM->normal) * j * CM->B->RB->invinertia;
-    }
-    else{
-        CM->A->RB->velocity = CM->A->RB->velocity.add(CM->normal.Smult(j * CM->A->RB->invmass));
-        CM->B->RB->velocity = CM->B->RB->velocity.subtract(CM->normal.Smult(j * CM->B->RB->invmass));
-        CM->A->RB->angularVelocity += distanceA.cross(CM->normal) * j * CM->A->RB->invinertia;
-        CM->B->RB->angularVelocity -= distanceB.cross(CM->normal) * j * CM->B->RB->invinertia;
-    }
+    CM->A->RB->velocity = CM->A->RB->velocity.subtract(CM->normal.Smult(j * CM->A->RB->invmass));
+    CM->B->RB->velocity = CM->B->RB->velocity.add(CM->normal.Smult(j * CM->B->RB->invmass));
+    CM->A->RB->angularVelocity -= distanceA.cross(CM->normal) * j * CM->A->RB->invinertia;
+    CM->B->RB->angularVelocity += distanceB.cross(CM->normal) * j * CM->B->RB->invinertia;
+
 }
 
 void Collision::positionCorrection() {
-    double slop = 0.05; //A tiny penetration threshold where correction isn't applied.
-    double percent = 0.8; //to smooth out the correction across frames rather than snapping 100% of the position in a single frame.
+    double slop = 0.01; //A tiny penetration threshold where correction isn't applied.
+    double percent = 0.4; //to smooth out the correction across frames rather than snapping 100% of the position in a single frame.
 
     Vec2 Correction = CM->normal.Smult(std::max(CM->penetration - slop, 0.0) / (CM->A->RB->invmass + CM->B->RB->invmass) * percent);
 
-    if(CM->axis == 'A'){
-        if(!(CM->A->RB->mass == 0)){
-            CM->A->RB->location = CM->A->RB->location.subtract(Correction.Smult(CM->A->RB->invmass));
-            for(int i=0; i<4; i++) {
-                CM->A->myVertex[i] = CM->A->myVertex[i].subtract(Correction.Smult(CM->A->RB->invmass));
-            }
-        }
-        if(!(CM->B->RB->mass == 0)){
-            CM->B->RB->location = CM->B->RB->location.add(Correction.Smult(CM->B->RB->invmass));
-            for(int i=0; i<4; i++) {
-                CM->B->myVertex[i] = CM->B->myVertex[i].add(Correction.Smult(CM->B->RB->invmass));
-            }
+    if((CM->A->RB->mass != 0)){
+        CM->A->RB->location = CM->A->RB->location.subtract(Correction.Smult(CM->A->RB->invmass));
+        for(int i=0; i<4; i++) {
+            CM->A->myVertex[i] = CM->A->myVertex[i].subtract(Correction.Smult(CM->A->RB->invmass));
         }
     }
-    else{
-        if(!(CM->A->RB->mass == 0)){
-            CM->A->RB->location = CM->A->RB->location.add(Correction.Smult(CM->A->RB->invmass));
-            for(int i=0; i<4; i++) {
-                CM->A->myVertex[i] = CM->A->myVertex[i].add(Correction.Smult(CM->A->RB->invmass));
-            }
-        }
-        if(!(CM->B->RB->mass == 0)){
-            CM->B->RB->location = CM->B->RB->location.subtract(Correction.Smult(CM->B->RB->invmass));
-            for(int i=0; i<4; i++) {
-                CM->A->myVertex[i] = CM->A->myVertex[i].subtract(Correction.Smult(CM->A->RB->invmass));
-            }
+    if((CM->B->RB->mass != 0)){
+        CM->B->RB->location = CM->B->RB->location.add(Correction.Smult(CM->B->RB->invmass));
+        for(int i=0; i<4; i++) {
+            CM->B->myVertex[i] = CM->B->myVertex[i].add(Correction.Smult(CM->B->RB->invmass));
         }
     }
 }
+
 
 void Collision::update(){
     CM->A->update();
